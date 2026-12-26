@@ -1,0 +1,75 @@
+:root{--ink:#120f0e;--paper:#f6f1e6;--fire:#ff4b14;--egg:#ffc61a;--ice:#7bb9d3;--deep:#0c2a3a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--ink)}
+body{margin:0;color:var(--ink);font:500 18px/1.45 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;margin:0;line-height:1}
+p{margin:0}a{color:inherit}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,44px);pointer-events:none}
+header>*{pointer-events:auto}
+.me{font:400 19px/1 "Dela Gothic One",sans-serif;background:var(--paper);padding:12px 14px;text-decoration:none;transform:rotate(-1.5deg)}
+nav{display:flex;gap:6px;align-items:center;font-weight:700;font-size:16px}
+nav a{background:var(--paper);padding:11px 14px;text-decoration:none}nav a:nth-child(2){transform:rotate(1deg)}nav a:nth-child(3){transform:rotate(-1deg)}
+nav a:hover,.me:hover{background:var(--egg)}nav .go{background:var(--fire);transform:rotate(1.5deg)}
+#ride{height:1800vh;position:relative}.stop{position:absolute;top:calc((1800vh - 100vh)*var(--at))}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.pane{position:absolute;visibility:hidden;pointer-events:none;z-index:5;max-width:min(92vw,820px)}
+.pane.on{visibility:visible}.pane a,.pane.on li{pointer-events:auto}
+h1 span,h2 span{display:inline-block;background:var(--paper);padding:.12em .22em .26em;margin:0 0 .02em;clip-path:polygon(0 6%,34% 0,100% 4%,99% 93%,61% 100%,1% 96%)}
+h1 span:nth-child(odd),h2 span:nth-child(odd){transform:rotate(-1.6deg)}h1 span:nth-child(even),h2 span:nth-child(even){transform:rotate(1.1deg)}
+span.hot{background:var(--fire)!important}
+h1{font-size:clamp(31px,min(4.5vw,9vh),84px)}h2{font-size:clamp(29px,min(3.7vw,7.2vh),64px)}h1 small{display:table;font:800 clamp(16px,1.35vw,21px)/1 "Work Sans",sans-serif;background:var(--egg);padding:10px 14px;margin-bottom:8px;rotate:-1deg}h3{font-size:clamp(21px,2vw,30px)}
+.slip{background:var(--ink);color:var(--paper);padding:14px 18px;max-width:52ch;margin-top:14px;font-size:clamp(16px,1.35vw,20px);font-weight:500}
+.hero{left:clamp(16px,3vw,44px);bottom:clamp(22px,5vh,54px)}.low{left:clamp(16px,3vw,44px);bottom:clamp(22px,5vh,54px)}
+.right{right:clamp(16px,4vw,70px);top:50%;translate:0 -50%;width:min(42vw,600px)}
+.pane.on h2 span,.pane.on .slip,.pane.on .hint,.pane.on blockquote,.pane.on .by{animation:up .5s cubic-bezier(.2,.8,.3,1) backwards}
+.pane.on span:nth-of-type(2){animation-delay:.08s}.pane.on .slip,.pane.on .by{animation-delay:.16s}.pane.on .hint{animation-delay:.3s}
+.pane.hero{max-width:none}.pane.hero *{animation:none!important}
+@keyframes up{from{translate:0 34px;opacity:0}}
+.right h2{font-size:clamp(27px,min(2.9vw,6.4vh),52px)}
+.quote{left:clamp(16px,5vw,90px);top:56%;translate:0 -46%;width:min(46vw,700px)}
+blockquote{margin:0;background:var(--paper);padding:clamp(22px,2.4vw,38px);font:400 clamp(23px,min(2.7vw,5.2vh),46px)/1.16 "Dela Gothic One",sans-serif;rotate:-1deg;position:relative}
+blockquote:after{content:"";position:absolute;left:100%;top:26%;width:58px;height:50px;background:var(--paper);clip-path:polygon(0 0,100% 30%,0 100%);margin-left:-1px}
+.by{display:inline-block;background:var(--ink);color:var(--paper);padding:10px 16px;margin:10px 0 0 14px}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--fire);color:var(--ink);font:800 18px/1 "Work Sans",sans-serif;padding:18px 24px;text-decoration:none;border:0;cursor:pointer;transform:rotate(-1deg)}
+.btn.alt{background:var(--egg);transform:rotate(1deg)}.btn:hover{background:var(--paper)}
+:focus-visible{outline:4px solid var(--egg);outline-offset:3px}
+.hint{display:inline-block;font:400 28px/1 "Covered By Your Grace",cursive;background:var(--egg);padding:8px 14px;margin-top:12px;transform:rotate(-1.5deg)}
+#cue{position:absolute;right:clamp(16px,3vw,44px);bottom:84px;z-index:5;font:400 28px/1 "Covered By Your Grace",cursive;background:var(--egg);padding:9px 14px;rotate:2deg;animation:nod 1.8s ease-in-out infinite}
+@keyframes nod{50%{translate:0 8px}}
+#yells{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#yells b{position:absolute;left:0;top:0;font:400 calc(var(--s,1)*30px)/.95 "Covered By Your Grace",cursive;background:var(--paper);color:var(--ink);padding:.36em .5em .3em;width:max-content;max-width:12em;text-align:center;opacity:0;scale:.7;transition:opacity .22s,scale .3s cubic-bezier(.2,1.4,.4,1);clip-path:polygon(0 8%,18% 0,52% 6%,100% 2%,96% 52%,100% 95%,60% 100%,40% 93%,2% 100%,4% 45%)}
+#yells b.on{opacity:1;scale:1}#yells b.k{max-width:8em;background:var(--fire);font-family:"Dela Gothic One",sans-serif;font-size:calc(var(--s,1)*26px)}
+#yells b.x{background:var(--egg);font-family:"Dela Gothic One",sans-serif;font-size:44px;max-width:none;scale:1;opacity:1;animation:pow .55s steps(5) forwards}
+@keyframes pow{0%{scale:.3}20%{scale:1.3}100%{scale:1;opacity:0}}
+.top{left:clamp(16px,3vw,44px);top:96px}.mid{left:50%;translate:-50% 0;bottom:clamp(90px,16vh,150px);text-align:center}.mid .btn{margin-top:12px;font-size:24px;padding:22px 30px}
+.pane.on button,.pane.on input{pointer-events:auto}
+#tname{background:var(--egg);padding:14px 18px 12px;margin-top:14px;display:grid;gap:8px;max-width:440px;rotate:.8deg}#tname label{font:400 20px/1.1 "Dela Gothic One",sans-serif}#tname p{font-size:15px}#tname input{padding:10px 12px}
+#tags>div{position:absolute;left:0;top:0;z-index:5;width:min(300px,62vw);background:var(--paper);padding:14px 16px;visibility:hidden}#tags>div.on{visibility:visible}#tags h3{font-size:22px;margin-bottom:6px}#tags p{font-size:16px;line-height:1.3}#tags small{display:block;margin-top:6px;font-size:14px}
+#tags>div:nth-child(odd){rotate:-1deg}#tags>div:nth-child(even){rotate:1deg}
+#tix{position:absolute;right:clamp(16px,3vw,44px);top:88px;z-index:5;background:var(--fire);font:400 22px/1 "Dela Gothic One",sans-serif;padding:12px 16px;visibility:hidden;rotate:1.5deg}#tix.on{visibility:visible}#tix.ok{background:var(--paper);rotate:0deg}
+.bar{position:absolute;right:clamp(16px,3vw,44px);bottom:clamp(16px,3vh,30px);z-index:6;display:flex;gap:6px}.bar>*{font:700 16px/1 "Work Sans",sans-serif;background:var(--paper);color:var(--ink);border:0;padding:13px 14px;text-decoration:none;cursor:pointer}.bar>*:hover,#snd[aria-pressed=true]{background:var(--egg)}#skip{display:none}#skip.on{display:block}
+.order{left:clamp(16px,3vw,44px);top:50%;translate:0 calc(-50% + 34px);width:min(60vw,860px);max-width:none}.two{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;margin-top:16px;align-items:start}
+.lead{display:inline-block;background:var(--ink);color:var(--paper);padding:8px 12px;font-weight:700;margin-bottom:8px}
+.ops{display:grid;gap:7px;justify-items:start}.ops button{font:700 17px/1.2 "Work Sans",sans-serif;text-align:left;background:var(--paper);color:var(--ink);border:0;padding:12px 15px;cursor:pointer}.ops button:hover{background:var(--egg)}.ops button[aria-pressed=true]{background:var(--fire)}
+#card{background:var(--paper);padding:20px 22px 22px;rotate:.7deg;max-height:62vh;overflow:auto;pointer-events:auto}.for{font:400 20px/1.15 "Dela Gothic One",sans-serif;border-bottom:4px solid var(--ink);padding-bottom:10px}#dishes{list-style:none;margin:0;padding:0}#dishes li{padding:11px 0;border-bottom:2px dashed var(--ink);font-size:15px;line-height:1.35;animation:up .35s cubic-bezier(.2,.8,.3,1)}#dishes h3{font-size:19px;margin-bottom:3px}.empty{padding:14px 0 4px}#card.has .empty,#card:not(.has) .btn{display:none}#card .btn{margin-top:14px;font-size:17px;padding:15px 18px}
+.after{position:relative;z-index:6;background:#4b0c17;padding:12vh clamp(16px,5vw,80px) 0}
+.after section{max-width:1320px;margin:0 auto;padding-bottom:15vh}.note{margin:18px 0 30px;font-weight:700;max-width:52ch;color:var(--paper)}
+.courses{list-style:none;margin:28px 0 0;padding:0;background:var(--paper);max-width:980px}.courses li{padding:26px 30px;display:grid;grid-template-columns:1fr 1.4fr;gap:8px 30px}.courses li+li{border-top:4px solid var(--ink)}
+.tubs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}.tubs{list-style:none;margin:0;padding:0}.tubs li{background:var(--paper);padding:26px 26px 40px;clip-path:polygon(0 0,100% 0,100% 96%,92% 100%,84% 96%,76% 100%,68% 96%,60% 100%,52% 96%,44% 100%,36% 96%,28% 100%,20% 96%,12% 100%,0 96%)}
+.tubs h3{margin-bottom:8px}#reading .btn{line-height:1.2}
+details{background:var(--paper);padding:20px 24px;margin-top:14px;max-width:880px}summary h3{display:inline;font-size:inherit;line-height:inherit}summary{font:400 21px/1.2 "Dela Gothic One",sans-serif;cursor:pointer}details p{margin-top:12px;max-width:62ch}
+#faq h2{margin-bottom:26px}
+#hire{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;padding-bottom:0}#hire img{display:block;width:min(100%,440px);height:auto;margin-top:26px}
+#hire form{background:var(--paper);padding:30px;display:grid;gap:16px;align-self:start;margin-bottom:70px}label{font-weight:700;display:grid;gap:6px}
+input,textarea{font:500 18px "Work Sans",sans-serif;padding:13px;border:3px solid var(--ink);background:#fff;border-radius:0;width:100%}#hire form .btn{justify-self:start}#hire form .btn:hover{background:var(--egg)}#done{font-weight:700}#done:empty{display:none}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px;background:var(--ink);color:var(--paper);margin:0 calc(-1*clamp(16px,5vw,80px));padding:26px clamp(16px,5vw,80px);font-size:16px}
+.flat #ride{height:auto}.flat #stage{position:static;height:auto;padding:110px 16px 40px;display:grid;gap:60px}.flat .pane{position:static;visibility:visible;translate:none;width:auto}.flat #tags{display:grid;gap:12px}.flat #tags>div{position:static;visibility:visible;width:auto}.flat #gl,.flat #cue,.flat .bar,.flat #tix,.flat .mid{display:none}
+@media(max-width:760px){body{font-size:17px}nav a:not(.go){display:none}#cue{display:none}
+.hero{right:16px}.quote{left:16px;right:16px;width:auto;top:auto;bottom:22px;translate:none}blockquote:after{left:62%;top:auto;bottom:100%;width:50px;height:44px;clip-path:polygon(0 100%,70% 0,100% 100%);margin:0 0 -1px}.right{left:16px;right:16px;width:auto;top:auto;bottom:22px;translate:none}.slip{padding:12px 14px}
+.top{top:78px}#tags>div{padding:10px 13px}#tags h3{font-size:19px}#tags p{font-size:15px}#tix{top:76px;right:12px;font-size:17px;padding:10px 12px}.hero .btn{font-size:15px;padding:15px}.hero{bottom:72px}.quote .by,#tname p{display:none}blockquote{font-size:20px;padding:16px 18px}#dishes p{display:none}#dishes h3{margin:0;font-size:17px}#card .btn{margin-top:9px;padding:13px 15px}.quote{bottom:70px}.low,.right{bottom:74px}#tname{padding:11px 14px}
+.order{left:10px;right:10px;width:auto;top:auto;bottom:70px;translate:none}.two{grid-template-columns:1fr;gap:8px;margin-top:6px}.lead{display:none}.ops{display:flex;flex-wrap:wrap;gap:5px}.ops button{font-size:15px;padding:10px 11px}#card{padding:12px 15px;max-height:30vh;rotate:0deg}.for{font-size:17px;padding-bottom:7px}#dishes li{padding:7px 0}.empty{padding:8px 0 0}
+.courses li{grid-template-columns:1fr;padding:20px}.mid{width:92vw}
+#yells b{font-size:calc(var(--s,1)*21px)}#yells b.k{max-width:8em;font-size:calc(var(--s,1)*18px)}
+.tubs,#hire{grid-template-columns:1fr}.tubs{gap:16px}#hire form{padding:20px;margin:0 0 40px}#hire img{width:72%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
