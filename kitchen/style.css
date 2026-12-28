@@ -66,7 +66,7 @@ details{background:var(--paper);padding:20px 24px;margin-top:14px;max-width:880p
 #faq h2{margin-bottom:26px}
 #hire{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:end;padding-bottom:0}#hire img{display:block;width:min(100%,440px);height:auto;margin-top:26px}
 #hire form{background:var(--paper);padding:30px;display:grid;gap:16px;align-self:start;margin-bottom:70px}label{font-weight:700;display:grid;gap:6px}
-input,textarea{font:500 18px "Work Sans",sans-serif;padding:13px;border:3px solid var(--ink);background:#fff;border-radius:0;width:100%}#hire form .btn{justify-self:start}#hire form .btn:hover{background:var(--egg)}#done{font-weight:700}#done:empty{display:none}
+input,textarea{font:500 18px "Work Sans",sans-serif;padding:13px;border:3px solid var(--ink);background:#fff;border-radius:0;width:100%}textarea::placeholder{color:#6b655c;opacity:1}#hire form .btn{justify-self:start}#hire form .btn:hover{background:var(--egg)}#done{font-weight:700}#done:empty{display:none}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px;background:var(--ink);color:var(--paper);margin:0 calc(-1*clamp(16px,5vw,80px));padding:26px clamp(16px,5vw,80px);font-size:16px}
 .flat #ride{height:auto}.flat #stage{position:static;height:auto;padding:110px 16px 40px;display:grid;gap:60px}.flat .pane{position:static;visibility:visible;translate:none;width:auto}.flat #tags{display:grid;gap:12px}.flat #tags>div{position:static;visibility:visible;width:auto}.flat #gl,.flat #cue,.flat .bar,.flat #tix,.flat .mid{display:none}
 @media(max-width:760px){body{font-size:17px}nav a:not(.go){display:none}#cue{display:none}
