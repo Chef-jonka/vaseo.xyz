@@ -1,14 +1,18 @@
-// draws the tool characters, hanging signs and fridge goods in the site's ink-and-paper style
+// Draws the tool characters, hanging signs and fridge goods in the site's ink-and-paper style.
+// Run from the repository root, with Playwright available:
+//   npm i --no-save simple-icons @iconify-json/logos @fontsource/dela-gothic-one @fontsource/work-sans && node kitchen/src/art.cjs [name ...]
+// It writes PNGs to art-out/. Convert those to webp in kitchen/art/ and put the printed sizes in M in app.mjs.
 const {chromium}=require('playwright'),fs=require('fs'),cp=require('child_process');
-const N='/tmp/w/logos/n/node_modules/',A='/home/user/vaseo.xyz/kitchen/art/',O='/tmp/w/art/';
+const N=process.cwd()+'/node_modules/',O=process.cwd()+'/art-out/';
 const b64=(p,m)=>`data:${m};base64,`+fs.readFileSync(p).toString('base64');
-// old bodies come from main, so re-running never draws on top of itself
-const old=n=>{const f=`/tmp/w/art/old_${n}.webp`;if(!fs.existsSync(f))fs.writeFileSync(f,cp.execSync(`git -C /home/user/vaseo.xyz show main:kitchen/art/${n}.webp`,{maxBuffer:1e8}));return b64(f,'image/webp')};
+// old bodies come from the first version of the page, so re-running never draws on top of itself
+const old=n=>{fs.mkdirSync(O,{recursive:true});const f=`${O}old_${n}.webp`;if(!fs.existsSync(f))fs.writeFileSync(f,cp.execSync(`git show b6938d7:kitchen/art/${n}.webp`,{maxBuffer:1e8}));return b64(f,'image/webp')};
 const css=`@font-face{font-family:Dela;src:url(${b64(N+'@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2','font/woff2')})}@font-face{font-family:Work;font-weight:800;src:url(${b64(N+'@fontsource/work-sans/files/work-sans-latin-800-normal.woff2','font/woff2')})}body{margin:0}svg{display:block}`;
 const ic=require(N+'@iconify-json/logos/icons.json').icons;const lg=k=>[ic[k].body,ic[k].width||256,ic[k].height||256];
 const sem=fs.readFileSync(N+'simple-icons/icons/semrush.svg','utf8').match(/<path.*\/>/)[0];
-const ahf='/tmp/w/logos/ahrefs.svg';
 const L={gsc:lg('google-search-console'),ga:lg('google-analytics'),cl:lg('claude-icon'),gpt:lg('openai-icon'),sem:[`<g fill="#ff642d">${sem}</g>`,24,24],
+ 
+ // no official file was reachable for this one, so it is lettered to match
  ah:[`<text x="0" y="78" font-family="Work" font-weight="800" font-size="100" letter-spacing="-5" fill="#054ada"><tspan fill="#ff8800">a</tspan>hrefs</text>`,300,100]};
 const put=(k,x,y,w,h)=>{const [b,W,H]=L[k],s=Math.min(w/W,h/H);return `<svg x="${x+(w-W*s)/2}" y="${y+(h-H*s)/2}" width="${W*s}" height="${H*s}" viewBox="0 0 ${W} ${H}">${b}</svg>`};
 const ink='#120f0e',pap='#f6f1e6';
