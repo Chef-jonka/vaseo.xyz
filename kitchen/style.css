@@ -1,5 +1,5 @@
 :root{--ink:#120f0e;--paper:#f6f1e6;--fire:#ff4b14;--egg:#ffc61a;--ice:#7bb9d3;--deep:#0c2a3a}
-*{box-sizing:border-box}html{overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:90px;background:var(--ink)}
+*{box-sizing:border-box}html.ready{scroll-behavior:smooth}html{overflow-anchor:none;scroll-padding-top:90px;background:var(--ink)}
 body{margin:0;color:var(--ink);font:500 18px/1.45 "Work Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;margin:0;line-height:1}
 p{margin:0}a{color:inherit}
@@ -79,7 +79,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 30px;ba
 .sent li{grid-template-columns:1fr;padding:22px 20px}.steps{grid-template-columns:1fr}
 #yells b{font-size:calc(var(--s,1)*21px)}#yells b.k{max-width:8em;font-size:calc(var(--s,1)*18px)}
 .tubs,#hire{grid-template-columns:1fr}.tubs{gap:16px}#hire form{padding:20px;margin:0 0 40px}#hire img{width:72%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html.ready{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media(min-width:761px) and (max-height:780px){.live .courses>li{padding:16px 30px 24px}.live .courses h3{font-size:24px}.live .courses p,.live .courses ul{font-size:16px;line-height:1.38}.live .courses .joke{margin:6px 0 8px}.live .courses h4{margin:10px 0 2px}#turn{padding:8px 20px 14px 30px}}
 @media(min-width:761px) and (orientation:portrait){.order{width:auto;right:clamp(16px,3vw,44px)}#book.live{height:min(700px,60svh)}}
 /* phones with little room above the browser bars */
