@@ -1,4 +1,4 @@
-// Draws the tool characters, hanging signs and fridge goods in the site's ink-and-paper style.
+// Draws the tool characters and fridge goods in the site's ink-and-paper style.
 // Run from the repository root, with Playwright available:
 //   npm i --no-save simple-icons @iconify-json/logos @fontsource/dela-gothic-one @fontsource/work-sans && node kitchen/src/art.cjs [name ...]
 // It writes PNGs to art-out/. Convert those to webp in kitchen/art/ and put the printed sizes in M in app.mjs.
@@ -10,7 +10,7 @@ const old=n=>{fs.mkdirSync(O,{recursive:true});const f=`${O}old_${n}.webp`;if(!f
 const css=`@font-face{font-family:Dela;src:url(${b64(N+'@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2','font/woff2')})}@font-face{font-family:Work;font-weight:800;src:url(${b64(N+'@fontsource/work-sans/files/work-sans-latin-800-normal.woff2','font/woff2')})}body{margin:0}svg{display:block}`;
 const ic=require(N+'@iconify-json/logos/icons.json').icons;const lg=k=>[ic[k].body,ic[k].width||256,ic[k].height||256];
 const sem=fs.readFileSync(N+'simple-icons/icons/semrush.svg','utf8').match(/<path.*\/>/)[0];
-const L={gsc:lg('google-search-console'),ga:lg('google-analytics'),cl:lg('claude-icon'),gpt:lg('openai-icon'),sem:[`<g fill="#ff642d">${sem}</g>`,24,24],
+const L={gsc:lg('google-search-console'),ga:lg('google-analytics'),cl:lg('claude-icon'),dfs:['<g font-family="Dela" font-size="30" text-anchor="middle" fill="#120f0e"><text x="50" y="30">Data</text><text x="50" y="60">For</text><text x="50" y="90" fill="#ff4b14">SEO</text></g>',100,100],sem:[`<g fill="#ff642d">${sem}</g>`,24,24],
 
  // from ahrefs.com, with the white letters in their blue
  ah:[fs.readFileSync('kitchen/src/ahrefs.svg','utf8').replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g,''),69,20]};
@@ -35,9 +35,6 @@ const frog=()=>{const g='#6cc04a',dk='#4a9a30',F=i=>{const open=i;
  ${open?`<path d="M320 146C200 146 112 200 112 300 112 392 200 436 320 436S528 392 528 300C528 200 440 146 320 146Z" fill="${g}" ${S()}/><path d="M320 214C220 214 158 246 158 306 158 372 230 410 320 410S482 372 482 306C482 246 420 214 320 214Z" fill="#7a1020" ${S()}/><path d="M226 380C240 330 292 322 320 340 348 322 400 330 414 380 390 400 354 408 320 408S250 400 226 380Z" fill="#ff6f61" ${S(7)}/><path d="M320 344v34" ${S(6)}/><path d="M296 182v10M344 182v10" ${S(8)}/>`
  :`<path d="M320 172C200 172 104 216 104 300 104 376 200 416 320 416S536 376 536 300C536 216 440 172 320 172Z" fill="${g}" ${S()}/><path d="M146 296C210 366 430 366 494 296M136 284 158 304M504 284 482 304" fill="none" ${S(10)}/><path d="M298 236v10M342 236v10" ${S(8)}/><g fill="${dk}"><circle cx="164" cy="256" r="9"/><circle cx="478" cy="258" r="8"/><circle cx="456" cy="240" r="6"/></g>`}
  ${open?eye(180)+eye(460):''}</g></svg>`};return [1280,700,svg(1280,700,F(0)+F(1)),2]};
-// ---- signs on chains
-const sign=(k,lines,fs_=78,o={})=>{const bg=o.bg||pap,one=!k;const t=lines.map((l,i)=>`<text x="${one?450:(o.tx||300)}" y="${228+(i-(lines.length-1)/2)*fs_*1.02+fs_*.36}" font-family="Dela" font-size="${fs_}" ${one?'text-anchor="middle"':''} fill="${ink}">${l}</text>`).join('');
- return [900,370,svg(900,370,`<g filter="url(#r)"><path d="M150 6V110M750 6V110" ${S(12)}/><rect x="22" y="104" width="856" height="244" rx="8" fill="${bg}" ${S(13)}/></g>${k=='ah'?put('ah',110,130,680,190):(o.svg||(k?put(k,62,136,200,180):''))+t}`,{sc:5}),1]};
 // ---- fridge goods, with the name painted on the crate
 const lab=(txt,fs_,W=343,y=478)=>`<g filter="url(#r)" transform="rotate(-2 ${W/2} ${y})"><rect x="${W/2-140}" y="${y-36}" width="280" height="72" fill="${pap}" ${S(7)}/></g><text x="${W/2}" y="${y+fs_*.36}" transform="rotate(-2 ${W/2} ${y})" text-anchor="middle" font-family="Dela" font-size="${fs_}" fill="${ink}">${txt}</text>`;
 const relabel=(src,txt,fs_)=>[343,584,svg(343,584,`<image href="${old(src)}" width="343" height="584"/>${lab(txt,fs_)}`,{halo:1,sc:4}),1];
@@ -49,8 +46,7 @@ const cheese=`<path d="M56 262 176 228 292 262 180 300Z" fill="#ffe27a" ${S()}/>
 const basket=`<path d="M92 300C70 230 60 180 92 120 104 176 116 220 128 300Z" fill="#6cc04a" ${S()}/><path d="M250 304 288 170C300 150 262 134 252 156L206 300Z" fill="#ff7a2a" ${S()}/><path d="M272 146C262 112 282 100 292 88M278 146C296 120 312 122 320 112" fill="none" stroke="#3d8a28" stroke-width="12" stroke-linecap="round"/>
  <path d="M176 40C132 40 104 72 104 112 104 168 176 236 176 236S248 168 248 112C248 72 220 40 176 40Z" fill="#ff4b14" ${S(10)}/><circle cx="176" cy="110" r="27" fill="${pap}" ${S()}/><path d="M40 286H304L278 392H66Z" fill="#e8c27a" ${S()}/><path d="M50 322H294M58 356H286M104 290 114 390M150 290 154 390M194 290 192 390M242 290 232 390" fill="none" ${S(6)}/>`;
 const melon=`<path d="M98 392 246 392 222 356H122Z" fill="${pap}" ${S()}/><circle cx="172" cy="216" r="146" fill="#7bb9d3" ${S(11)}/><path d="M86 122C112 88 160 78 184 98 196 124 160 134 156 158 150 186 116 172 98 190 74 176 62 150 86 122ZM132 214C166 200 198 224 190 252 178 280 172 316 156 326 138 304 146 276 130 254 118 238 118 222 132 214ZM222 122C252 116 290 146 304 176 312 210 284 204 270 226 256 250 232 236 236 206 206 186 200 134 222 122ZM252 278C268 264 288 268 286 282 276 302 252 306 246 296Z" fill="#6cc04a" ${S(7)}/><path d="M160 70C150 44 166 30 190 24" fill="none" ${S(12)}/><path d="M176 48C200 28 232 34 240 50 214 66 192 62 176 48Z" fill="#3d8a28" ${S(7)}/>`;
-const J={k_frog:frog(),k_ah:head('k_ah','ah',{x:84,w:242}),k_gsc:head('k_gsc','gsc'),k_cl:head('k_cl','cl'),k_sem:head('k_sem','sem',{x:88,w:234}),k_ga:head('k_ga','ga'),k_gpt:head('k_frog','gpt'),
- t_frog:sign('',['Screaming','Frog'],92,{bg:'#8fd66f'}),t_ah:sign('ah',[]),t_gsc:sign('gsc',['Google Search','Console'],56),t_cl:sign('cl',['Claude'],104),t_sem:sign('sem',['Semrush'],96),t_ga:sign('ga',['Google','Analytics'],76),t_gpt:sign('gpt',['ChatGPT'],82),
+const J={k_frog:frog(),k_ah:head('k_ah','ah',{x:84,w:242}),k_gsc:head('k_gsc','gsc'),k_cl:head('k_cl','cl'),k_sem:head('k_sem','sem',{x:88,w:234}),k_ga:head('k_ga','ga'),k_dfs:head('k_frog','dfs'),
  p_eco:relabel('p_eco','E-commerce',31),p_saas:relabel('p_saas','SaaS',46),p_start:relabel('p_start','Startups',41),p_b2b:relabel('p_b2b','B2B',46),p_b2c:relabel('p_b2c','B2C',46),
  p_ig:good(cheese,'iGaming',42),p_loc:good(basket,'Local',46),p_glob:good(melon,'Global',46)};
 (async()=>{const b=await chromium.launch(),g=await b.newPage(),only=process.argv.slice(2),M={};
