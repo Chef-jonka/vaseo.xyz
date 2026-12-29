@@ -11,9 +11,9 @@ const css=`@font-face{font-family:Dela;src:url(${b64(N+'@fontsource/dela-gothic-
 const ic=require(N+'@iconify-json/logos/icons.json').icons;const lg=k=>[ic[k].body,ic[k].width||256,ic[k].height||256];
 const sem=fs.readFileSync(N+'simple-icons/icons/semrush.svg','utf8').match(/<path.*\/>/)[0];
 const L={gsc:lg('google-search-console'),ga:lg('google-analytics'),cl:lg('claude-icon'),gpt:lg('openai-icon'),sem:[`<g fill="#ff642d">${sem}</g>`,24,24],
- 
- // no official file was reachable for this one, so it is lettered to match
- ah:[`<text x="0" y="78" font-family="Work" font-weight="800" font-size="100" letter-spacing="-5" fill="#054ada"><tspan fill="#ff8800">a</tspan>hrefs</text>`,300,100]};
+
+ // from ahrefs.com, with the white letters in their blue
+ ah:[fs.readFileSync('kitchen/src/ahrefs.svg','utf8').replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g,''),69,20]};
 const put=(k,x,y,w,h)=>{const [b,W,H]=L[k],s=Math.min(w/W,h/H);return `<svg x="${x+(w-W*s)/2}" y="${y+(h-H*s)/2}" width="${W*s}" height="${H*s}" viewBox="0 0 ${W} ${H}">${b}</svg>`};
 const ink='#120f0e',pap='#f6f1e6';
 const defs=(seed=3,halo=9,sc=6)=>`<defs><filter id="r" filterUnits="userSpaceOnUse" x="-50" y="-50" width="3000" height="1500" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d"/><feMorphology in="d" operator="dilate" radius="${halo}" result="m"/><feColorMatrix in="m" values="0 0 0 0 .965 0 0 0 0 .945 0 0 0 0 .902 0 0 0 9 0" result="h"/><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .9 9 0 0 0 -6.3" result="s"/><feComposite in="s" in2="d" operator="in" result="sp"/><feMerge><feMergeNode in="h"/><feMergeNode in="d"/><feMergeNode in="sp"/></feMerge></filter></defs>`;
