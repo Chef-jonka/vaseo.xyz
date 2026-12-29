@@ -1,5 +1,5 @@
 :root{--ink:#120f0e;--paper:#f6f1e6;--fire:#ff4b14;--egg:#ffc61a;--ice:#7bb9d3;--deep:#0c2a3a}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--ink)}
+*{box-sizing:border-box}html{overflow-anchor:none;scroll-behavior:smooth;scroll-padding-top:90px;background:var(--ink)}
 body{margin:0;color:var(--ink);font:500 18px/1.45 "Work Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;margin:0;line-height:1}
 p{margin:0}a{color:inherit}
